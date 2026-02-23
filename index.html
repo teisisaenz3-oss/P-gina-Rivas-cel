@@ -3,207 +3,231 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rivas Cell | Maestría Técnica</title>
+    <title>Rivas Cell | Maestría Técnica Avanzada</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        body { background-color: #000; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: white; scroll-behavior: smooth; }
+        body { background-color: #000; font-family: 'Inter', sans-serif; color: white; scroll-behavior: smooth; overflow-x: hidden; }
+        #star-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at center, #050505 0%, #000 100%); }
         .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); }
-        .logo-cristalino {
-            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 25px;
-            border-radius: 50px; box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
-            animation: float 3s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
+        .logo-cristalino { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); padding: 10px 25px; border-radius: 50px; box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
         .text-gradient { background: linear-gradient(180deg, #fff 0%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        #welcomeOverlay {
-            position: fixed; inset: 0; z-index: 999;
-            background: radial-gradient(circle at center, #111 0%, #000 100%);
-            display: flex; align-items: center; justify-content: center;
-            transition: all 0.8s ease;
-        }
-        .welcome-content { max-width: 650px; padding: 40px; text-align: center; opacity: 0; transform: translateY(20px); transition: all 1s ease 0.3s; }
-        .whatsapp-float {
-            position: fixed; bottom: 30px; right: 30px;
-            background-color: #25d366; color: white;
-            width: 60px; height: 60px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 30px; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-            z-index: 100; transition: transform 0.3s;
-        }
-        input, select, textarea { color: white !important; }
+        #welcomeOverlay { position: fixed; inset: 0; z-index: 999; background: #000; display: flex; align-items: center; justify-content: center; transition: all 0.8s ease; }
+        .welcome-card { max-width: 700px; width: 92%; background: rgba(255,255,255,0.02); border: 1px solid rgba(59, 130, 246, 0.3); padding: 40px; border-radius: 40px; backdrop-filter: blur(25px); }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background-color: #25d366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 25px; z-index: 100; transition: transform 0.3s; }
+        input, select, textarea { color: white !important; background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(255,255,255,0.1) !important; }
         option { background-color: #111; color: white; }
     </style>
 </head>
 <body class="overflow-hidden">
 
+    <canvas id="star-canvas"></canvas>
+
     <div id="welcomeOverlay">
-        <div class="welcome-content" id="welcomeContent">
-            <div class="logo-cristalino inline-block mb-6">
-                <h1 class="text-4xl md:text-6xl font-bold tracking-tighter">RIVAS<span class="text-blue-500">CELL</span></h1>
+        <div class="welcome-card text-center opacity-0" id="welcomeContent" style="transition: all 1s ease 0.3s; transform: translateY(20px);">
+            <div class="logo-cristalino inline-block mb-8">
+                <h1 class="text-3xl md:text-5xl font-bold italic uppercase text-white">Rivas<span class="text-blue-500">Cell</span></h1>
             </div>
-            <p class="text-blue-400 font-bold tracking-[0.2em] text-xs uppercase mb-8">Centro Técnico de Reparación Profesional</p>
-            <p class="text-gray-300 leading-relaxed mb-10 text-lg">
-                Bienvenido al centro especializado en hardware de alta gama. Presione el botón para conocer nuestros servicios y agendar su revisión técnica.
-            </p>
-            <button onclick="startExperience()" class="bg-white text-black px-12 py-4 rounded-full font-bold hover:bg-blue-600 hover:text-white transition-all duration-500 shadow-xl shadow-white/5">
-                INGRESAR AL SITIO
+            
+            <div class="text-left space-y-6 mb-8">
+                <div class="border-l-4 border-blue-600 pl-6">
+                    <h2 class="text-blue-400 font-bold uppercase text-xs tracking-widest mb-2">Propósito del Portal</h2>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Este sitio ha sido diseñado como una herramienta de enlace directo entre el usuario y nuestro <span class="text-white font-bold">Centro Técnico</span>. Aquí podrás conocer nuestros procesos de <span class="text-white font-bold">Maestría Técnica</span>, solicitar diagnósticos preliminares y gestionar citas para la reparación de tus dispositivos con total transparencia.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[12px]">
+                    <div class="glass p-4 rounded-2xl">
+                        <i class="fas fa-microscope text-blue-500 mb-2"></i>
+                        <p class="font-bold text-gray-200">Alta Ingeniería</p>
+                        <p class="text-gray-500">Especialistas en recuperación de hardware crítico.</p>
+                    </div>
+                    <div class="glass p-4 rounded-2xl">
+                        <i class="fas fa-file-invoice text-blue-500 mb-2"></i>
+                        <p class="font-bold text-gray-200">Gestión de Citas</p>
+                        <p class="text-gray-500">Optimiza tu tiempo agendando una revisión técnica.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="startExperience()" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold hover:bg-blue-500 transition-all uppercase text-xs tracking-[0.2em] shadow-lg shadow-blue-500/20">
+                Entrar al Sistema Técnico
             </button>
         </div>
     </div>
 
-    <a href="https://wa.me/526391926040" target="_blank" class="whatsapp-float">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+    <a href="https://wa.me/526391926040" target="_blank" class="whatsapp-float shadow-xl shadow-green-500/20"><i class="fab fa-whatsapp"></i></a>
 
-    <nav class="fixed w-full z-50 py-6 px-6 md:px-20 flex flex-wrap justify-between items-center gap-4">
-        <div class="logo-cristalino backdrop-blur-md">
-            <div class="text-xl font-bold tracking-tighter italic">RIVAS<span class="text-blue-500">CELL</span></div>
+    <nav class="fixed w-full z-50 py-6 px-6 md:px-12 flex justify-between items-center">
+        <div class="logo-cristalino">
+            <div class="text-xl font-bold italic">RIVAS<span class="text-blue-500">CELL</span></div>
         </div>
-        <div class="flex flex-wrap gap-2">
-            <a href="tel:6391926040" class="glass px-4 py-2 rounded-full text-[10px] font-bold text-white flex items-center">
-                <i class="fas fa-phone-alt text-blue-500 mr-2"></i> 639 192 6040
+        <div class="flex gap-3">
+            <a href="tel:6391926040" class="glass px-5 py-2 rounded-full text-[10px] font-bold text-white flex items-center border-blue-500/40">
+                <i class="fas fa-phone-alt text-blue-500 mr-2"></i> <span class="hidden md:inline">SOPORTE: 639 192 6040</span>
             </a>
-            <a href="tel:6393984014" class="glass px-4 py-2 rounded-full text-[10px] font-bold text-white flex items-center">
-                <i class="fas fa-phone-alt text-blue-500 mr-2"></i> 639 398 4014
-            </a>
+            <a href="#contacto" class="glass px-5 py-2 rounded-full text-[10px] font-bold text-white bg-blue-600/10 border-blue-500/40 uppercase">Agendar Cita</a>
         </div>
     </nav>
 
-    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
         <div data-aos="fade-up">
-            <h1 class="text-6xl md:text-9xl font-bold tracking-tighter text-gradient mb-8 leading-none">Rivas Cell<br>Maestría Técnica.</h1>
-            <p class="text-gray-500 text-lg md:text-2xl max-w-2xl mx-auto font-light mb-12 italic">
-                Centro especializado en Smartphones, Tablets, Computadoras y Consolas.
-            </p>
+            <h1 class="text-6xl md:text-[10rem] font-bold tracking-tighter text-gradient leading-none mb-8">Rivas Cell</h1>
+            <div class="max-w-4xl mx-auto p-8 glass rounded-[3rem]">
+                <h2 class="text-blue-400 font-bold tracking-[0.3em] uppercase text-xs mb-6">Bienvenidos a la Maestría Técnica</h2>
+                <p class="text-gray-300 text-xl md:text-2xl leading-relaxed italic font-light">
+                    "Elevamos el estándar de reparación. Cada dispositivo que llega a nuestras manos es tratado con ingeniería de precisión y honestidad técnica absoluta."
+                </p>
+            </div>
         </div>
     </section>
 
-    <section id="servicios" class="max-w-7xl mx-auto py-20 px-6">
+    <section id="servicios" class="max-w-7xl mx-auto py-24 px-6">
         <div class="text-center mb-16" data-aos="fade-up">
-            <h2 class="text-4xl md:text-5xl font-bold mb-4">Servicios de Ingeniería</h2>
-            <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full"></div>
+            <h2 class="text-4xl md:text-5xl font-bold italic uppercase mb-4">Maestría Técnica</h2>
+            <div class="h-1 w-24 bg-blue-600 mx-auto rounded-full shadow-[0_0_20px_rgba(59,130,246,0.6)]"></div>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="glass p-10 rounded-[2.5rem] hover:border-blue-500/50 transition-all duration-500" data-aos="fade-up">
-                <i class="fas fa-mobile-alt text-3xl text-blue-500 mb-6"></i>
-                <h3 class="text-xl font-bold mb-4">Smartphones</h3>
-                <p class="text-gray-400 text-sm">Especialistas en micro-soldadura, cambio de pantallas certificadas y recuperación de placas base.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="glass p-10 rounded-[2.5rem] border-l-4 border-blue-500 hover:bg-white/5 transition" data-aos="fade-right">
+                <i class="fas fa-mobile-alt text-4xl text-blue-500 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-4 italic">Smartphones de Alta Gama</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">Especialistas en la reconstrucción de circuitos integrados. Realizamos:</p>
+                <ul class="text-gray-500 text-xs space-y-2 italic">
+                    <li>• Reparación de FaceID y sensores biométricos.</li>
+                    <li>• Reballing de procesadores y memorias NAND.</li>
+                    <li>• Recuperación de equipos mojados mediante ultrasonido.</li>
+                    <li>• Trasplante de placas base y micro-soldadura nivel 3.</li>
+                </ul>
             </div>
-            <div class="glass p-10 rounded-[2.5rem] hover:border-blue-500/50 transition-all duration-500" data-aos="fade-up" data-aos-delay="100">
-                <i class="fas fa-laptop text-3xl text-blue-500 mb-6"></i>
-                <h3 class="text-xl font-bold mb-4">Computadoras</h3>
-                <p class="text-gray-400 text-sm">Mantenimiento preventivo y correctivo de MacBook, iMac y PC Gaming. Optimización extrema.</p>
+            <div class="glass p-10 rounded-[2.5rem] border-l-4 border-blue-500 hover:bg-white/5 transition" data-aos="fade-left">
+                <i class="fas fa-laptop text-4xl text-blue-500 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-4 italic">Computadoras</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">Optimización y rescate de hardware profesional (MacBook, iMac y PC Gaming):</p>
+                <ul class="text-gray-500 text-xs space-y-2 italic">
+                    <li>• Reparación de cortocircuitos en líneas primarias.</li>
+                    <li>• Cambio de pasta térmica de metal líquido.</li>
+                    <li>• Limpieza química avanzada y mantenimiento de GPUs.</li>
+                    <li>• Actualización de hardware y recuperación de BIOS.</li>
+                </ul>
             </div>
-            <div class="glass p-10 rounded-[2.5rem] hover:border-blue-500/50 transition-all duration-500" data-aos="fade-up" data-aos-delay="200">
-                <i class="fas fa-tablet-alt text-3xl text-blue-500 mb-6"></i>
-                <h3 class="text-xl font-bold mb-4">Tablets</h3>
-                <p class="text-gray-400 text-sm">Restauración integral de hardware para iPad Pro y tablets de alto rendimiento de todas las marcas.</p>
+            <div class="glass p-10 rounded-[2.5rem] border-l-4 border-blue-500 hover:bg-white/5 transition" data-aos="fade-right">
+                <i class="fas fa-tablet-alt text-4xl text-blue-500 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-4 italic">Tablets e iPad Pro</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">Precisión quirúrgica en dispositivos táctiles de gran formato:</p>
+                <ul class="text-gray-500 text-xs space-y-2 italic">
+                    <li>• Cambio de cristal (Glass) manteniendo el LCD original.</li>
+                    <li>• Reparación de puertos de carga USB-C tipo Thunderbolt.</li>
+                    <li>• Solución a problemas de "Ghost Touch" y táctil.</li>
+                    <li>• Reemplazo de baterías de alta densidad calibradas.</li>
+                </ul>
             </div>
-            <div class="glass p-10 rounded-[2.5rem] hover:border-blue-500/50 transition-all duration-500" data-aos="fade-up" data-aos-delay="300">
-                <i class="fas fa-gamepad text-3xl text-blue-500 mb-6"></i>
-                <h3 class="text-xl font-bold mb-4">Consolas</h3>
-                <p class="text-gray-400 text-sm">Servicio técnico para PS5, Xbox Series y Switch. Solución a sobrecalentamiento y mandos.</p>
+            <div class="glass p-10 rounded-[2.5rem] border-l-4 border-blue-500 hover:bg-white/5 transition" data-aos="fade-left">
+                <i class="fas fa-gamepad text-4xl text-blue-500 mb-6"></i>
+                <h3 class="text-2xl font-bold mb-4 italic">Consolas de Videojuegos</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-4">Mantenimiento y reparación para PS5, Xbox Series y Switch:</p>
+                <ul class="text-gray-500 text-xs space-y-2 italic">
+                    <li>• Reemplazo de puertos HDMI 4K/120Hz.</li>
+                    <li>• Reparación de mandos (Drift y botones conductivos).</li>
+                    <li>• Solución a problemas de lectura de disco y software.</li>
+                    <li>• Mantenimiento preventivo de alto flujo de aire.</li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <section id="citas" class="max-w-7xl mx-auto py-24 px-6">
-        <div class="text-center mb-12" data-aos="fade-up">
-            <h2 class="text-3xl font-bold">Gestión de Citas</h2>
-        </div>
+    <section class="max-w-7xl mx-auto py-20 px-6">
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="glass p-8 rounded-[2.5rem] text-center" data-aos="zoom-in">
-                <div class="w-12 h-12 bg-blue-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-bolt text-blue-500"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Express</h3>
-                <p class="text-gray-500 text-xs">Reparaciones rápidas en el mismo día para fallas comunes.</p>
+            <div class="glass p-10 rounded-[2.5rem] text-center" data-aos="zoom-in">
+                <i class="fas fa-bolt text-blue-500 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2 uppercase italic">Servicio Express</h3>
+                <p class="text-gray-500 text-xs">Fallas comunes resueltas en tiempo récord.</p>
             </div>
-            <div class="glass p-8 rounded-[2.5rem] text-center border-blue-500/40" data-aos="zoom-in" data-aos-delay="100">
-                <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-calendar-check text-white"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Cita Programada</h3>
-                <p class="text-gray-400 text-xs text-white">Atención técnica personalizada sin tiempo de espera.</p>
+            <div class="glass p-10 rounded-[2.5rem] text-center border-blue-600/50 shadow-lg shadow-blue-500/10" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-calendar-check text-white text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2 uppercase italic">Cita Programada</h3>
+                <p class="text-gray-400 text-xs">Prioridad absoluta en nuestro Centro Técnico.</p>
             </div>
-            <div class="glass p-8 rounded-[2.5rem] text-center" data-aos="zoom-in" data-aos-delay="200">
-                <div class="w-12 h-12 bg-blue-600/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-shield-alt text-blue-500"></i>
-                </div>
-                <h3 class="text-xl font-bold mb-2">Garantía Real</h3>
-                <p class="text-gray-500 text-xs">Cada intervención está respaldada por nuestro sello técnico.</p>
+            <div class="glass p-10 rounded-[2.5rem] text-center" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-shield-virus text-blue-500 text-3xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2 uppercase italic">Garantía Extendida</h3>
+                <p class="text-gray-500 text-xs">Todas nuestras reparaciones cuentan con seguimiento total.</p>
             </div>
         </div>
     </section>
 
-    <section id="contacto" class="max-w-7xl mx-auto py-32 px-6 grid grid-cols-1 md:grid-cols-2 gap-12">
+    <section id="contacto" class="max-w-7xl mx-auto py-24 px-6 grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div data-aos="fade-right" class="glass p-12 rounded-[3rem]">
-            <h2 class="text-4xl font-bold mb-8 italic">Información</h2>
+            <h2 class="text-4xl font-bold mb-8 italic text-blue-500">Contacto Directo</h2>
             <div class="space-y-8">
-                <div class="flex items-start">
-                    <i class="fas fa-location-dot text-blue-500 mt-1 mr-4 text-xl"></i>
-                    <div>
-                        <p class="text-xl font-bold">Ubicación</p>
-                        <p class="text-gray-400 italic">Frente al Centro Comunitario Local Blanco.</p>
-                    </div>
+                <div>
+                    <p class="text-blue-400 text-[10px] font-bold uppercase tracking-[0.3em] mb-2">WhatsApp Principal</p>
+                    <p class="text-2xl md:text-3xl tracking-widest">639 192 6040</p>
                 </div>
-                <div class="flex items-start">
-                    <i class="fas fa-phone-alt text-blue-500 mt-1 mr-4 text-xl"></i>
-                    <div>
-                        <p class="text-xl font-bold">Líneas de Atención</p>
-                        <p class="text-gray-400">639 192 6040</p>
-                        <p class="text-gray-400">639 398 4014</p>
-                    </div>
+                <div>
+                    <p class="text-blue-400 text-[10px] font-bold uppercase tracking-[0.3em] mb-2">Línea Secundaria</p>
+                    <p class="text-2xl md:text-3xl tracking-widest">639 398 4014</p>
+                </div>
+                <div class="pt-8 border-t border-white/10">
+                    <p class="text-lg font-bold mb-2">Dirección del Centro Técnico</p>
+                    <p class="text-gray-400 italic">Frente al Centro Comunitario Local Blanco. Servicio Presencial y Envíos.</p>
                 </div>
             </div>
         </div>
 
         <div data-aos="fade-left" class="glass p-12 rounded-[3rem]">
-            <h2 class="text-3xl font-bold mb-6 italic text-center">Agendar Revisión</h2>
+            <h2 class="text-2xl font-bold mb-8 italic text-center text-blue-400">Iniciar Ticket de Servicio</h2>
             <form action="https://formspree.io/f/mgolpood" method="POST" class="space-y-4">
-                <input type="text" name="Nombre" placeholder="Nombre Completo" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none" required>
-                <div class="grid grid-cols-2 gap-4">
-                    <input type="email" name="Email" placeholder="Correo" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none" required>
-                    <input type="tel" name="WhatsApp" placeholder="WhatsApp / Tel." class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none" required>
-                </div>
-                <select name="Dispositivo" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none" required>
-                    <option value="" disabled selected>¿Qué equipo reparamos?</option>
-                    <option value="Telefono">Smartphone / Teléfono</option>
-                    <option value="Tablet">Tablet / iPad</option>
-                    <option value="Computadora">Computadora / Laptop</option>
-                    <option value="Consola">Consola de Videojuegos</option>
+                <input type="text" name="Nombre" placeholder="Nombre del Cliente" class="w-full p-4 rounded-2xl outline-none focus:border-blue-500 transition" required>
+                <input type="email" name="Email" placeholder="Correo Electrónico de Contacto" class="w-full p-4 rounded-2xl outline-none focus:border-blue-500 transition" required>
+                <input type="tel" name="WhatsApp" placeholder="WhatsApp (10 dígitos)" class="w-full p-4 rounded-2xl outline-none focus:border-blue-500 transition" required>
+                <select name="Servicio" class="w-full p-4 rounded-2xl outline-none focus:border-blue-500 transition" required>
+                    <option value="Cita">Solicitar Cita Programada</option>
+                    <option value="Presupuesto">Presupuesto de Reparación</option>
+                    <option value="Urgente">Servicio Express</option>
                 </select>
-                <textarea name="Falla" rows="3" placeholder="Modelo del equipo y descripción del problema..." class="w-full bg-white/5 border border-white/10 p-4 rounded-xl focus:border-blue-500 outline-none" required></textarea>
-                <button type="submit" class="w-full bg-blue-600 py-4 rounded-xl font-bold hover:bg-blue-500 transition shadow-lg shadow-blue-600/20 uppercase tracking-widest">Enviar Solicitud</button>
+                <textarea name="Detalles" rows="4" placeholder="Modelo del equipo y descripción del problema..." class="w-full p-4 rounded-2xl outline-none focus:border-blue-500 transition" required></textarea>
+                <button type="submit" class="w-full bg-blue-600 py-4 rounded-2xl font-bold hover:bg-blue-700 transition uppercase text-xs tracking-widest">Enviar Solicitud de Cita</button>
             </form>
         </div>
     </section>
 
-    <footer class="py-10 text-center text-gray-700 text-[10px] tracking-widest uppercase">
-        &copy; 2026 Rivas Cell | Maestría Técnica en Electrónica
+    <footer class="py-16 text-center px-6 border-t border-white/5 mt-20">
+        <p class="text-white font-bold tracking-[0.4em] text-[10px] md:text-sm uppercase mb-4">ESTA PAGINA FUE CREADA POR TEISI RUBEN RIVAS SAENZ</p>
+        <p class="text-gray-800 text-[10px] uppercase tracking-widest">&copy; 2026 Rivas Cell • Maestría Técnica en Hardware</p>
     </footer>
 
     <script>
-        window.onload = () => {
-            const content = document.getElementById('welcomeContent');
-            content.style.opacity = '1';
-            content.style.transform = 'translateY(0)';
-        };
-
-        function startExperience() {
-            const overlay = document.getElementById('welcomeOverlay');
-            overlay.style.opacity = '0';
-            overlay.style.pointerEvents = 'none';
-            document.body.classList.remove('overflow-hidden');
-            setTimeout(() => { AOS.init({ once: true, duration: 1000 }); }, 500);
+        const canvas = document.getElementById('star-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function initStars() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            stars = [];
+            for (let i = 0; i < 200; i++) {
+                stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 1.5, speed: Math.random() * 0.3 + 0.1, color: Math.random() > 0.7 ? '#3b82f6' : '#ffffff' });
+            }
+        }
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                ctx.fillStyle = star.color; ctx.beginPath(); ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2); ctx.fill();
+                star.y += star.speed; if (star.y > canvas.height) star.y = 0;
+            });
+            requestAnimationFrame(drawStars);
+        }
+        window.addEventListener('resize', initStars);
+        initStars(); drawStars();
+        window.onload = () => { document.getElementById('welcomeContent').style.opacity = '1'; document.getElementById('welcomeContent').style.transform = 'translateY(0)'; };
+        function startExperience() { 
+            document.getElementById('welcomeOverlay').style.opacity = '0'; 
+            document.getElementById('welcomeOverlay').style.pointerEvents = 'none'; 
+            document.body.classList.remove('overflow-hidden'); 
+            setTimeout(() => { AOS.init({ duration: 1000, once: true }); }, 400); 
         }
     </script>
 </body>
