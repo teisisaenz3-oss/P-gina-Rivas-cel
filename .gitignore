@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rivas Cell | Alta Ingeniería en Reparación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body { background-color: #000; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: white; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.08); }
+        .text-gradient { background: linear-gradient(180deg, #fff 0%, #888 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .bento-item { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .bento-item:hover { transform: translateY(-5px); border-color: rgba(59, 130, 246, 0.5); background: rgba(255, 255, 255, 0.05); }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass py-4 px-6 md:px-20 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-tighter">RIVAS<span class="text-blue-500">CELL</span></div>
+        <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+            <a href="#servicios" class="hover:text-white transition">Servicios</a>
+            <a href="#especialidades" class="hover:text-white transition">Especialidades</a>
+            <a href="#contacto" class="hover:text-white transition">Soporte</a>
+        </div>
+        <button onclick="document.getElementById('contacto').scrollIntoView()" class="bg-white text-black px-6 py-2 rounded-full text-xs font-bold hover:bg-gray-200 transition">REPARAR AHORA</button>
+    </nav>
+
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 pt-20">
+        <div data-aos="fade-up" data-aos-duration="1200">
+            <span class="text-blue-500 font-bold tracking-[0.3em] text-[10px] uppercase mb-4 block">Expertos en Micro-tecnología</span>
+            <h1 class="text-6xl md:text-9xl font-bold tracking-tighter text-gradient mb-8">Rivas Cell.<br>Maestría Técnica.</h1>
+            <p class="text-gray-400 text-lg md:text-2xl max-w-3xl mx-auto font-light leading-relaxed mb-12">
+                Especialistas certificados en la restauración de hardware de alta gama. Devolviendo la vida a lo que otros dan por perdido.
+            </p>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <a href="#servicios" class="bg-blue-600 px-10 py-4 rounded-full font-bold hover:bg-blue-500 transition shadow-2xl shadow-blue-500/20">Ver Servicios</a>
+                <a href="#contacto" class="border border-white/20 px-10 py-4 rounded-full font-bold hover:bg-white hover:text-black transition">Agendar Visita</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="max-w-7xl mx-auto py-32 px-6">
+        <div class="mb-20 text-center">
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-4">Servicios Profesionales</h2>
+            <div class="h-1 w-20 bg-blue-600 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="md:col-span-2 glass p-12 rounded-[3rem] bento-item" data-aos="fade-up">
+                <h3 class="text-3xl font-bold mb-4">Smartphones</h3>
+                <p class="text-gray-400 mb-6 italic">iPhone & Android de alta gama.</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li>• Cambio de pantallas (Originales)</li>
+                    <li>• Recuperación por daño de agua</li>
+                    <li>• Micro-soldadura de placa base</li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2 glass p-12 rounded-[3rem] bento-item" data-aos="fade-up" data-aos-delay="100">
+                <h3 class="text-3xl font-bold mb-4">Computadoras</h3>
+                <p class="text-gray-400 mb-6 italic">MacBook, iMac & PC Gaming.</p>
+                <ul class="text-sm text-gray-500 space-y-2">
+                    <li>• Optimización de sistema y hardware</li>
+                    <li>• Reemplazo de baterías y teclados</li>
+                    <li>• Reparación de GPU y CPU</li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-1 glass p-10 rounded-[3rem] bento-item" data-aos="fade-up" data-aos-delay="200">
+                <h3 class="text-2xl font-bold mb-4">Tablets</h3>
+                <p class="text-gray-400 text-sm">iPad y Tablets Pro. Restauración de cristal y puertos de carga.</p>
+            </div>
+
+            <div class="md:col-span-3 glass p-10 rounded-[3rem] bento-item bg-gradient-to-br from-blue-900/10 to-transparent" data-aos="fade-up" data-aos-delay="300">
+                <h3 class="text-2xl font-bold mb-4">Consolas de Videojuegos</h3>
+                <p class="text-gray-400 mb-6">Mantenimiento preventivo y correctivo para PS5, Xbox Series y Nintendo Switch.</p>
+                <div class="flex gap-4">
+                    <span class="px-4 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Reballing</span>
+                    <span class="px-4 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Limpieza Térmica</span>
+                    <span class="px-4 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Lectores de Disco</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="max-w-4xl mx-auto py-32 px-6" data-aos="zoom-in">
+        <div class="glass p-12 md:p-20 rounded-[4rem]">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 text-center">Inicia tu Diagnóstico</h2>
+            <p class="text-gray-500 text-center mb-12 italic">Recibe un presupuesto profesional en menos de 24 horas.</p>
+            
+            <form id="formCita" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input type="text" id="nombre" placeholder="Nombre" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-blue-500 outline-none transition" required>
+                    <input type="email" id="email" placeholder="Correo Electrónico" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-blue-500 outline-none transition" required>
+                </div>
+                <select id="servicio" class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-blue-500 outline-none transition text-gray-400">
+                    <option value="telefono">Teléfonos</option>
+                    <option value="tablet">Tablets</option>
+                    <option value="computadora">Computadoras</option>
+                    <option value="consola">Consolas</option>
+                </select>
+                <textarea id="descripcion" rows="4" placeholder="Describe la falla de tu equipo..." class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-blue-500 outline-none transition" required></textarea>
+                <button type="submit" class="w-full bg-white text-black py-5 rounded-2xl font-black text-lg hover:bg-blue-600 hover:text-white transition duration-500">ENVIAR SOLICITUD</button>
+            </form>
+            <div id="mensajeExito" class="hidden mt-8 p-6 bg-blue-500/20 border border-blue-500/50 text-blue-400 rounded-3xl text-center font-bold uppercase tracking-widest">
+                Mensaje enviado. Un técnico de Rivas Cell se contactará contigo.
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 text-center text-gray-600 text-xs border-t border-white/5">
+        <p>&copy; 2026 RIVAS CELL. TODOS LOS DERECHOS RESERVADOS. CALIDAD GARANTIZADA.</p>
+    </footer>
+
+    <script>
+        AOS.init({ once: true });
+
+        document.getElementById('formCita').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                nombre: document.getElementById('nombre').value,
+                servicio: document.getElementById('servicio').value,
+                descripcion: document.getElementById('descripcion').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:5000/api/cita', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (response.ok) {
+                    document.getElementById('formCita').classList.add('hidden');
+                    document.getElementById('mensajeExito').classList.remove('hidden');
+                }
+            } catch (error) {
+                alert("Asegúrate de ejecutar el servidor Python (app.py)");
+            }
+        });
+    </script>
+</body>
+</html>
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+
+app = Flask(__name__)
+CORS(app) # Permite comunicación entre la web y el servidor
+
+@app.route('/api/cita', methods=['POST'])
+def gestionar_reparacion():
+    datos = request.json
+    nombre = datos.get('nombre')
+    servicio = datos.get('servicio')
+    descripcion = datos.get('descripcion')
+    
+    # Simulación de log en consola para el técnico
+    print(f"\n🔔 NUEVA SOLICITUD EN RIVAS CELL")
+    print(f"👤 Cliente: {nombre}")
+    print(f"🛠️ Categoría: {servicio.upper()}")
+    print(f"📝 Falla: {descripcion}")
+    print(f"-----------------------------------\n")
+    
+    return jsonify({"status": "success", "msg": "Solicitud recibida"}), 200
+
+if __name__ == '__main__':
+    print("🚀 Servidor Rivas Cell activo en http://localhost:5000")
+    app.run(port=5000, debug=True)
